@@ -151,7 +151,7 @@ A typical "interaction" with the REPL Console may look like the following:
 
 Bugs and Feature requests
 -------------------------
-Please file bugs and feature requests [here](https://github.com/aprilcoffee/REPLmode/issues).
+Please file bugs and feature requests [here](https://github.com/joelmoniz/REPLmode/issues).
 
 Acknowledgements
 ----------------
@@ -160,8 +160,6 @@ Special thanks to [Florian Jenett](http://www.florianjenett.de/) for first conce
 
 Processing 4 port
 -----------------
-The original mode was written by Joel Moniz for Processing 3 during Google
-Summer of Code 2015 ([joelmoniz/REPLmode](https://github.com/joelmoniz/REPLmode)).
-Version 2.0 ports it to Processing 4: it builds with Gradle against an
-installed Processing, targets Java 17, and replaces the bundled
-HotswapAgent with hot swapping over the sketch's existing JDI connection.
+Version 2.0 ports the mode to Processing 4: it builds with Gradle against an
+installed Processing, targets Java 17, and replaces the bundled HotswapAgent
+with hot swapping over the sketch's existing JDI connection.

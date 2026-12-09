@@ -370,7 +370,7 @@ public class REPLEditor extends JavaEditor {
     item = new JMenuItem("Report a bug");
     item.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
-        Platform.openURL("https://github.com/aprilcoffee/REPLmode/issues/new");
+        Platform.openURL("https://github.com/joelmoniz/REPLmode/issues/new");
       }
     });
     replHelpMenu.add(item);
