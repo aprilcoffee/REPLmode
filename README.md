@@ -9,12 +9,15 @@ The mode also brings hot swapping to the table. This enables the user to view ch
 
 Quick start
 -----------
-1. Get `REPLMode.zip` (from a release, or the **Build** workflow's artifacts on GitHub) and unzip it.
-2. Put the `REPLMode` folder in the `modes` folder of your sketchbook
-   (Processing > Settings > Sketchbook location), so you have
-   `modes/REPLMode/mode/REPLMode.jar`. The folder must be named exactly `REPLMode`.
-   Remove any older REPL Mode from `modes` first.
-3. Restart Processing and choose **REPL Mode** from the mode menu at the top right.
+1. Download the latest build: on GitHub, open **Actions**, then the latest **Build**
+   run, and download the `REPLMode-processing-4.3` artifact at the bottom. Unzip it.
+2. Quit Processing, then run the installer that's in the unzipped folder:
+   * **Windows:** double-click `install.cmd`.
+   * **macOS / Linux:** open a terminal in that folder and run `bash install.sh`.
+
+   It finds your sketchbook, moves any older REPL Mode to a backup folder, and
+   installs the new one. See [Installing](#installing) for options.
+3. Start Processing and choose **REPL Mode** from the mode menu at the top right.
 4. **Try the console:** open the **REPL** tab at the bottom and type
    `init 400 400`, then `ellipse(200, 200, 100, 100);`.
 5. **Try hot swapping:** run a sketch, leave its window open, change something inside
@@ -47,12 +50,35 @@ Requirements
 Older versions of this mode (1.x) targeted Processing 3 and relied on
 HotswapAgent/DCEVM; they do not work with Processing 4.
 
-Installing a build
-------------------
-Copy the `REPLMode` folder (from `build/mode/` after building, or from a
-release zip) into the `modes` folder of your sketchbook, then restart
-Processing and pick **REPL Mode** from the mode menu at the top right of the
-editor.
+Installing
+----------
+The installer (`install.sh` for macOS/Linux, `install.ps1` + `install.cmd` for
+Windows) comes with every build, next to `REPLMode.zip`. It:
+
+1. reads your sketchbook location from Processing's settings
+   (`sketchbook.path.four` in `preferences.txt`);
+2. finds any REPL Mode already in `<sketchbook>/modes`, whatever its folder is
+   called, and moves it (never deletes it) to `<sketchbook>/REPLMode-backups/`;
+3. installs the new mode as `<sketchbook>/modes/REPLMode`. Processing only
+   loads a mode whose folder name matches its jar, so the name must be exactly
+   `REPLMode`.
+
+It accepts `REPLMode.zip`, the zip you download from GitHub Actions (which has
+`REPLMode.zip` inside), or an unzipped `REPLMode` folder. Options:
+
+| macOS / Linux | Windows (PowerShell) | |
+|---|---|---|
+| `bash install.sh path/to/REPLMode.zip` | `.\install.ps1 C:\path\to\REPLMode.zip` | install from a specific file or folder |
+| `--sketchbook DIR` | `-Sketchbook DIR` | use this sketchbook instead of the one in Processing's settings |
+| `--yes` | `-Yes` | don't ask before moving an old REPL Mode |
+| `--uninstall` | `-Uninstall` | remove REPL Mode (moved to the backup folder) |
+
+To install by hand instead: quit Processing, remove any older REPL Mode from
+`<sketchbook>/modes`, and copy the `REPLMode` folder there so that you have
+`modes/REPLMode/mode/REPLMode.jar`.
+
+On Windows, if SmartScreen warns about `install.cmd`, click **More info** and
+then **Run anyway**, or right-click `install.ps1` and choose **Run with PowerShell**.
 
 Building from Source
 --------------------
@@ -73,7 +99,8 @@ Building from Source
 3. Restart Processing.
 
 Other tasks: `gradle build` (assemble only) and `gradle distZip`
-(`build/dist/REPLMode.zip` and `REPLMode.txt`, for a contribution release).
+(`build/dist/REPLMode.zip`, `REPLMode.txt` and the install scripts, for a
+release).
 
 The build copies `keywords.txt` and the `theme/` icons from the Java mode of
 the Processing you compile against, since Java mode loads them from the

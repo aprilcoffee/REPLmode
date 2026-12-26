@@ -105,9 +105,19 @@ tasks.register<Sync>("installMode") {
     doLast { println("Installed into ${sketchbookPath.resolve("modes/$modeName")}. Restart Processing.") }
 }
 
+val installScripts by tasks.registering(Copy::class) {
+    description = "Copies the install scripts next to the release zip"
+    from("install") {
+        include("install.sh", "install.ps1", "install.cmd")
+        filePermissions { unix("rwxr-xr-x") }
+    }
+    into(layout.buildDirectory.dir("dist"))
+}
+
 tasks.register<Zip>("distZip") {
     group = "distribution"
-    description = "Builds build/dist/$modeName.zip and $modeName.txt for a contribution release"
+    description = "Builds build/dist/$modeName.zip, $modeName.txt and the install scripts"
+    dependsOn(installScripts)
     from(assembleMode) { into(modeName) }
     archiveFileName.set("$modeName.zip")
     destinationDirectory.set(layout.buildDirectory.dir("dist"))
